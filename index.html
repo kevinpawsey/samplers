@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI KSampler Guide - Master Samplers & Schedulers</title>
+    <meta name="description" content="Comprehensive guide to ComfyUI KSampler samplers and schedulers with recommended settings, compatibility matrix, and detailed explanations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">ComfyUI KSampler Guide</h1>
+            <p class="header-subtitle">Your complete reference for samplers, schedulers, and optimal settings</p>
+        </div>
+    </header>
+
+    <!-- Filter & Search Bar -->
+    <div class="filter-bar">
+        <div class="container">
+            <div class="filter-content">
+                <div class="search-box">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search samplers..." class="search-input">
+                </div>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="all">All</button>
+                    <button class="filter-pill" data-filter="fast">Fast</button>
+                    <button class="filter-pill" data-filter="quality">High Quality</button>
+                    <button class="filter-pill" data-filter="converging">Converging</button>
+                    <button class="filter-pill" data-filter="ancestral">Ancestral</button>
+                    <button class="filter-pill" data-filter="recommended">Recommended</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Quick Start Section -->
+            <section class="quick-start">
+                <h2>Quick Start Recommendations</h2>
+                <div class="recommendation-grid">
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">⚡</div>
+                        <h3>Best All-Around</h3>
+                        <code class="sampler-name">dpmpp_2m</code>
+                        <p class="scheduler-badge">+ karras</p>
+                        <p class="recommendation-desc">Industry standard for balanced speed and quality</p>
+                        <div class="settings-mini">
+                            <span>Steps: 20-30</span>
+                            <span>CFG: 7-8</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">🎨</div>
+                        <h3>Photorealism</h3>
+                        <code class="sampler-name">dpmpp_2m_sde</code>
+                        <p class="scheduler-badge">+ karras</p>
+                        <p class="recommendation-desc">Excellent shading, depth, and realistic details</p>
+                        <div class="settings-mini">
+                            <span>Steps: 25-35</span>
+                            <span>CFG: 6-8</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">🚀</div>
+                        <h3>Speed (Quality)</h3>
+                        <code class="sampler-name">uni_pc</code>
+                        <p class="scheduler-badge">+ kl_optimal</p>
+                        <p class="recommendation-desc">Great quality with very low step counts</p>
+                        <div class="settings-mini">
+                            <span>Steps: 5-15</span>
+                            <span>CFG: 7-9</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">⚡</div>
+                        <h3>Ultra Fast</h3>
+                        <code class="sampler-name">lcm</code>
+                        <p class="scheduler-badge">+ sgm_uniform</p>
+                        <p class="recommendation-desc">Requires LCM model/LoRA for 1-8 step generation</p>
+                        <div class="settings-mini">
+                            <span>Steps: 4-8</span>
+                            <span>CFG: 1-2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Samplers Grid -->
+            <section class="samplers-section">
+                <div class="section-header">
+                    <h2>📚 Complete Sampler Directory</h2>
+                    <p class="section-subtitle" id="samplerCount">Loading samplers...</p>
+                    <p style="color: var(--neutral-400); font-size: 14px; margin-top: 8px;">
+                        Click any sampler card below for detailed information, strengths, weaknesses, and recommended settings.
+                    </p>
+                </div>
+                <div class="samplers-grid" id="samplersGrid">
+                    <!-- Sampler cards will be dynamically inserted here -->
+                    <div class="loading-indicator" style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--neutral-400);">
+                        Loading sampler database...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedulers Reference -->
+            <section class="schedulers-section">
+                <h2>Scheduler Reference</h2>
+                <div class="schedulers-grid" id="schedulersGrid">
+                    <!-- Scheduler cards will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Understanding Section -->
+            <section class="understanding-section">
+                <h2>Understanding KSampler</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>What are Samplers?</h3>
+                        <p>Samplers are mathematical algorithms that guide the denoising process in diffusion models. They determine <strong>how</strong> the AI removes noise step by step to create your final image. Different samplers use different mathematical approaches (ODE solvers, SDE methods, etc.) to predict and remove noise.</p>
+                        <ul>
+                            <li><strong>Deterministic Samplers:</strong> Produce consistent results with the same seed (euler, dpmpp_2m, ddim)</li>
+                            <li><strong>Stochastic/Ancestral Samplers:</strong> Add noise at each step for variation (euler_a, dpmpp_sde)</li>
+                            <li><strong>Higher-Order Samplers:</strong> More accurate but slower (heun, dpmpp_3m_sde)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>What are Schedulers?</h3>
+                        <p>Schedulers control <strong>when and how much</strong> noise is removed at each step. They determine the "noise schedule" - the distribution of denoising work across your step count. The scheduler can dramatically affect image quality, especially at low step counts.</p>
+                        <ul>
+                            <li><strong>Karras:</strong> Spends more steps on fine details (end of process) - usually best quality</li>
+                            <li><strong>Exponential:</strong> Smooth gradients, clean backgrounds, may lose fine details</li>
+                            <li><strong>Normal/Simple:</strong> Even distribution, safe default but not optimized</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Key Parameters</h3>
+                        <p><strong>Steps:</strong> Number of denoising iterations. More steps = more detail but slower. Most samplers work well at 20-30 steps. Ancestral samplers may degrade beyond their optimal range.</p>
+                        <p><strong>CFG Scale (Classifier Free Guidance):</strong> Controls how closely the sampler follows your prompt. Lower (1-4) = more creative/varied. Higher (7-15) = stronger prompt adherence. Too high causes "CFG burn" (oversaturation, artifacts).</p>
+                        <p><strong>Denoise:</strong> How much of the original image to preserve (for img2img). 1.0 = complete regeneration, 0.5 = blend original and new, 0.1 = minimal changes.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="modal-content" id="modalContent">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Created for the ComfyUI community • Data compiled from official documentation, research papers, and community testing</p>
+            <p class="footer-note">Tip: Experiment with different combinations! These recommendations are starting points, not absolutes.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
